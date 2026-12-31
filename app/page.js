@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import {Menu,X,ArrowRight,ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,MapPin,Sunrise,UsersRound} from 'lucide-react';
+import {Menu,X,ArrowRight,ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,MapPin,Phone,Sunrise,UsersRound} from 'lucide-react';
 
 const verses = [
   ['Be still, and know that I am God', 'Psalm 46:10'],
@@ -8,6 +8,14 @@ const verses = [
   ['Let all your things be done with charity.', '1 Corinthians 16:14'],
 ];
 const mission = 'https://www.thebiblemission.com/';
+const contacts = [
+  ['Rev. Omega Varma', '(708) 302-0723', '+17083020723'],
+  ['Rev. Raju Pasumarthi', '(847) 854-9987', '+18478549987'],
+  ['Rev. Peter Pereira', '(630) 347-3003', '+16303473003'],
+  ['Paul Korlapati', '(312) 617-1773', '+13126171773'],
+  ['Suresh Manikonda', '(312) 404-8582', '+13124048582'],
+  ['Benjohnson Kodipally', '(708) 668-2166', '+17086682166'],
+];
 function Brand(){
   return <a className="brand" href="#home">
     <svg width="54" height="54" viewBox="0 0 60 60" fill="none" aria-hidden="true">
@@ -60,7 +68,20 @@ export default function Home(){
         <div><small>Resources</small><h2>Explore Bible Mission</h2></div>
         <div>{[['Bible Mission Guntur',mission],['Mission leadership history',mission+'roots/Bible_Mission_Leadership_History.php'],['Bible Mission app for Android','https://play.google.com/store/apps/details?id=com.kavod.biblemission']].map(([title,url])=><a key={title} href={url}>{title}<ArrowUpRight/></a>)}</div>
       </section>
-      <section id="visit"><MapPin/><h2>Join us in Chicago</h2><p>We’ll share our Chicago meeting location and worship times here once confirmed.</p><a className="button" href="#home">Back to top ↑</a></section>
+      <section id="visit">
+        <div className="wrap">
+          {/* Hidden until Chicago meeting location and worship times are confirmed:
+          <MapPin/><h2>Join us in Chicago</h2><p>We’ll share our Chicago meeting location and worship times here once confirmed.</p>
+          */}
+          <div className="contacts">
+            <small>For prayer requests or additional info</small>
+            <div className="contact-grid">
+              {contacts.map(([name,phone,tel])=><div className="contact-card" key={tel}><h3>{name}</h3><a href={`tel:${tel}`}><Phone aria-hidden="true"/>{phone}</a></div>)}
+            </div>
+          </div>
+          <a className="button" href="#home">Back to top ↑</a>
+        </div>
+      </section>
     </main>
     <footer className="wrap bar"><Brand/><span>Chicago, Illinois</span></footer>
   </>
