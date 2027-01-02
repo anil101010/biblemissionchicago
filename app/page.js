@@ -1,6 +1,6 @@
 'use client';
 import {useState} from 'react';
-import {Menu,X,ArrowRight,ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,MapPin,Phone,Sunrise,UsersRound} from 'lucide-react';
+import {Menu,X,ArrowRight,ArrowUpRight,BookOpen,ChevronLeft,ChevronRight,Clock,Home as HomeIcon,MapPin,Phone,Sunrise,UsersRound} from 'lucide-react';
 
 const verses = [
   ['Be still, and know that I am God', 'Psalm 46:10'],
@@ -8,6 +8,9 @@ const verses = [
   ['Let all your things be done with charity.', '1 Corinthians 16:14'],
 ];
 const mission = 'https://www.thebiblemission.com/';
+const worshipBingMap = 'https://www.bing.com/maps?&mepi=56~~Embedded~Address_Link&ty=18&q=Immanuel%20Lutheran%20Church&ss=ypid.YN3EAF731B6BE2F82D&ppois=41.903751373291016_-87.93789672851562_Immanuel%20Lutheran%20Church_YN3EAF731B6BE2F82D~&cp=41.903751~-87.937897&v=2&sV=1&FORM=MPSRPL';
+const worshipGoogleMap = 'https://www.google.com/maps/search/?api=1&query=142+E+3rd+St,+Elmhurst,+IL+60126';
+const worshipMapEmbed = 'https://www.google.com/maps?q=142+E+3rd+St,+Elmhurst,+IL+60126&output=embed';
 const contacts = [
   ['Rev. Omega Varma', '(708) 302-0723', '+17083020723'],
   ['Rev. Raju Pasumarthi', '(847) 854-9987', '+18478549987'],
@@ -70,9 +73,48 @@ export default function Home(){
       </section>
       <section id="visit">
         <div className="wrap">
-          {/* Hidden until Chicago meeting location and worship times are confirmed:
-          <MapPin/><h2>Join us in Chicago</h2><p>We’ll share our Chicago meeting location and worship times here once confirmed.</p>
-          */}
+          <MapPin/><h2>Join us in Chicago</h2>
+          <div className="visit-grid">
+            <div className="visit-info">
+              <div className="visit-item">
+                <Clock aria-hidden="true"/>
+                <div>
+                  <span className="visit-label">Sunday Worship</span>
+                  <p>Every Sunday at 2:30 PM</p>
+                </div>
+              </div>
+              <div className="visit-item">
+                <MapPin aria-hidden="true"/>
+                <div>
+                  <span className="visit-label">Worship Location</span>
+                  <p>142 E 3rd St, Elmhurst, IL 60126</p>
+                  <div className="visit-links">
+                    <a href={worshipGoogleMap} target="_blank" rel="noopener noreferrer">Google Maps<ArrowUpRight aria-hidden="true"/></a>
+                    <a href={worshipBingMap} target="_blank" rel="noopener noreferrer">Bing Maps<ArrowUpRight aria-hidden="true"/></a>
+                  </div>
+                </div>
+              </div>
+              <div className="visit-item">
+                <HomeIcon aria-hidden="true"/>
+                <div>
+                  <span className="visit-label">Contact</span>
+                  <p>Raju Pasumarthi<br/>5015 Michigan Ave, Schiller Park, IL 60176</p>
+                  <div className="visit-links">
+                    <a href="tel:+18478549987"><Phone aria-hidden="true"/>(847) 854-9987</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div className="visit-map">
+              <iframe
+                src={worshipMapEmbed}
+                title="Map showing 142 E 3rd St, Elmhurst, IL 60126"
+                loading="lazy"
+                referrerPolicy="no-referrer-when-downgrade"
+                allowFullScreen
+              />
+            </div>
+          </div>
           <div className="contacts">
             <small>For prayer requests or additional info</small>
             <div className="contact-grid">
